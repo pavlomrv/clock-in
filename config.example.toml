@@ -1,0 +1,51 @@
+# Example configuration for clock-in.
+# Copy to `clock-in.toml` (or run `clock-in init`) to customize.
+
+[general]
+# Lookback window when no prior state file exists.
+default_lookback_hours = 16
+# On Mondays with no prior state, look back to Friday afternoon instead of Sunday.
+weekend_aware = true
+# Exclude comments, messages, and mentions authored by you.
+ignore_self = true
+# Optional custom path for persisting the last successful check timestamp.
+# state_file = ".clock-in/state.json"
+
+[jira]
+enabled = true
+base_url = ""                # or set CLOCK_IN_JIRA_URL
+email = ""                   # required for Jira Cloud basic auth; or CLOCK_IN_JIRA_EMAIL
+api_token_env = "CLOCK_IN_JIRA_TOKEN"
+deployment = "cloud"         # "cloud" (REST v3) or "server" (REST v2 + Bearer PAT)
+check_mentions = true
+check_assigned_comments = true
+check_new_assigned = true
+# Optional JQL filter appended to queries, e.g. 'project in (CORE, PLATFORM)'
+jql_extra = ""
+max_results = 50
+
+[webex]
+enabled = true
+base_url = "https://webexapis.com/v1"
+token_env = "CLOCK_IN_WEBEX_TOKEN"
+check_mentions = true
+check_direct_messages = true
+max_rooms = 50
+
+[github]
+enabled = true
+base_url = "https://api.github.com"
+token_env = "CLOCK_IN_GITHUB_TOKEN"
+username = ""                # or set CLOCK_IN_GITHUB_USERNAME
+include_team_mentions = true
+
+[outlook]
+enabled = true
+graph_base_url = "https://graph.microsoft.com/v1.0"
+token_env = "CLOCK_IN_OUTLOOK_TOKEN"
+# Detect GitHub @mention notification emails delivered to Outlook
+parse_github_mentions = true
+github_sender_domains = ["github.com"]
+# Report unread/high-importance/direct Outlook updates as well
+check_email_updates = true
+max_messages = 50
