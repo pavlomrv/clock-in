@@ -24,7 +24,5 @@ clock-in.toml
 state.json
 .clock-in/
 
-# IDE (keep shared project metadata, ignore local user state)
-.idea/workspace.xml
-.idea/shelf/
-.idea/httpRequests/
+# IDE
+.idea/
